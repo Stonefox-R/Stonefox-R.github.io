@@ -1,0 +1,7 @@
+theme: icarus
+public_dir: public
+
+# GitHub Pages user site: https://<username>.github.io/
+# Replace the placeholder with your final GitHub Pages URL before publishing.
+url: https://stonefox-r.github.io
+root: /

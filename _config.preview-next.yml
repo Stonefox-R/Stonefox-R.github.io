@@ -1,0 +1,25 @@
+theme: next-local
+public_dir: public-next
+
+theme_config:
+  scheme: Gemini
+  darkmode: false
+  menu:
+    首页: / || fa fa-home
+    快速开始: /docs/quick-start.html || fa fa-rocket
+    Claude Code: /docs/claude-code.html || fa fa-terminal
+    Codex CLI: /docs/codex.html || fa fa-code
+    Cherry Studio: /docs/cherry-studio.html || fa fa-comments
+    常见问题: /docs/faq.html || fa fa-question-circle
+  menu_settings:
+    icons: true
+    badges: false
+  sidebar:
+    position: left
+    display: post
+  avatar:
+    rounded: true
+    rotated: false
+  footer:
+    powered: false
+    since: 2026

@@ -1,0 +1,28 @@
+version: 5.1.0
+variant: default
+logo:
+  text: StoneAI 文档
+navbar:
+  menu:
+    首页: /
+    一键配置: /docs/cc-switch.html
+    快速开始: /docs/quick-start.html
+    Claude Code: /docs/claude-code.html
+    Codex CLI: /docs/codex.html
+    Cherry Studio: /docs/cherry-studio.html
+    常见问题: /docs/faq.html
+  links:
+    StoneAI:
+      icon: fas fa-link
+      url: https://www.stoneai.fun
+article:
+  highlight:
+    theme: atom-one-light
+sidebar:
+  left:
+    sticky: false
+  right:
+    sticky: true
+widgets: []
+footer:
+  links: {}

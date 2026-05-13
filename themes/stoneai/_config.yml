@@ -1,0 +1,10 @@
+menu:
+  快速开始: /docs/quick-start.html
+  Claude Code: /docs/claude-code.html
+  VS Code: /docs/vscode-claude-code.html
+  Codex CLI: /docs/codex.html
+  Cherry Studio: /docs/cherry-studio.html
+  CC Switch: /docs/cc-switch.html
+  OpenClaw: /docs/openclaw.html
+  API 测试: /docs/api-test.html
+  常见问题: /docs/faq.html

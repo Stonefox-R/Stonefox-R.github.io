@@ -1,0 +1,39 @@
+theme: stellar
+public_dir: public-stellar
+
+theme_config:
+  logo:
+    title: "[StoneAI 文档](/)"
+    subtitle: "AI 中转站使用指南"
+  menubar:
+    columns: 2
+    items:
+      - id: home
+        theme: "#138a72"
+        icon: solar:home-angle-bold-duotone
+        title: 首页
+        url: /
+      - id: docs
+        theme: "#205bba"
+        icon: solar:notebook-bookmark-bold-duotone
+        title: 教程
+        url: /docs/quick-start.html
+      - id: api
+        theme: "#7c3aed"
+        icon: solar:code-square-bold-duotone
+        title: API
+        url: /docs/api-test.html
+      - id: faq
+        theme: "#d97706"
+        icon: solar:question-circle-bold-duotone
+        title: FAQ
+        url: /docs/faq.html
+  site_tree:
+    home:
+      leftbar: welcome
+      rightbar: recent
+    page:
+      leftbar: welcome
+      rightbar: toc
+  footer:
+    content: "StoneAI 文档"

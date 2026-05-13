@@ -1,0 +1,42 @@
+theme: butterfly
+public_dir: public-butterfly
+
+theme_config:
+  nav:
+    display_title: true
+    display_post_title: false
+    fixed: true
+  menu:
+    首页: / || fas fa-home
+    快速开始: /docs/quick-start.html || fas fa-compass
+    Claude Code: /docs/claude-code.html || fas fa-terminal
+    Codex CLI: /docs/codex.html || fas fa-code
+    常见问题: /docs/faq.html || fas fa-circle-question
+  favicon: ""
+  avatar:
+    img: ""
+    effect: false
+  disable_top_img: true
+  default_top_img: false
+  index_img: false
+  footer_img: false
+  background: "#f7f9fc"
+  subtitle:
+    enable: true
+    effect: false
+    sub: "StoneAI AI 中转站使用指南"
+  code_blocks:
+    theme: light
+    copy: true
+    language: true
+    shrink: false
+  cover:
+    index_enable: false
+    aside_enable: false
+    archives_enable: false
+  aside:
+    enable: false
+  footer:
+    owner:
+      enable: false
+    custom_text: "StoneAI 文档"

@@ -1,0 +1,47 @@
+theme: redefine
+public_dir: public-redefine
+
+theme_config:
+  defaults:
+    favicon: ""
+    logo: ""
+    avatar: ""
+  colors:
+    primary: "#138a72"
+  global:
+    mode: light
+  navbar:
+    auto_hide: false
+    color:
+      left: "#138a72"
+      right: "#205bba"
+      transparency: 18
+    links:
+      首页:
+        path: /
+        icon: fa-regular fa-house
+      快速开始:
+        path: /docs/quick-start.html
+        icon: fa-regular fa-compass
+      Claude Code:
+        path: /docs/claude-code.html
+        icon: fa-regular fa-keyboard
+      Codex CLI:
+        path: /docs/codex.html
+        icon: fa-regular fa-code
+      常见问题:
+        path: /docs/faq.html
+        icon: fa-regular fa-circle-question
+    search:
+      enable: false
+  home_banner:
+    enable: true
+    title: "StoneAI 文档"
+    subtitle:
+      text: "AI 中转站使用指南"
+  home:
+    sidebar:
+      enable: false
+  footer:
+    runtime: false
+    icon: false

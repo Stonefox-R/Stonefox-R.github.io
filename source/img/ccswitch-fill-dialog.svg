@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="StoneAI CC Switch 弹窗选择客户端和模型">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#111827" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" fill="#eeeeef"/>
+  <g opacity=".28" filter="url(#shadow)">
+    <rect x="50" y="72" width="1100" height="540" rx="14" fill="#fff"/>
+    <text x="85" y="118" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#111">API 密钥</text>
+    <line x1="80" y1="168" x2="1120" y2="168" stroke="#d4d4d8"/>
+    <line x1="80" y1="232" x2="1120" y2="232" stroke="#d4d4d8"/>
+    <line x1="80" y1="296" x2="1120" y2="296" stroke="#d4d4d8"/>
+    <line x1="80" y1="360" x2="1120" y2="360" stroke="#d4d4d8"/>
+    <text x="100" y="214" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">测试</text>
+    <text x="100" y="278" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">生图测试</text>
+    <text x="100" y="342" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">服务器</text>
+  </g>
+  <rect x="350" y="210" width="500" height="330" rx="12" fill="#fff" stroke="#d1d5db" filter="url(#shadow)"/>
+  <text x="375" y="246" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#111">填入 CC Switch</text>
+  <text x="815" y="246" font-family="Inter, Arial, sans-serif" font-size="28" fill="#111">×</text>
+  <text x="375" y="286" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">应用</text>
+  <circle cx="385" cy="309" r="9" fill="#fff" stroke="#e5e7eb"/>
+  <text x="403" y="315" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111">Claude</text>
+  <circle cx="486" cy="309" r="10" fill="#111"/>
+  <circle cx="486" cy="309" r="4" fill="#fff"/>
+  <text x="505" y="315" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111">Codex</text>
+  <circle cx="585" cy="309" r="9" fill="#fff" stroke="#e5e7eb"/>
+  <text x="603" y="315" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111">Gemini</text>
+  <text x="375" y="355" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">名称</text>
+  <rect x="375" y="366" width="445" height="42" rx="8" fill="#fff" stroke="#e5e7eb"/>
+  <text x="392" y="393" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111">My Codex</text>
+  <text x="375" y="448" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">主模型</text>
+  <text x="436" y="448" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#ef4444">*</text>
+  <rect x="375" y="459" width="445" height="42" rx="8" fill="#fff" stroke="#9ca3af" stroke-width="3"/>
+  <text x="392" y="486" font-family="Inter, Arial, sans-serif" font-size="17" fill="#6b7280">选择或输入模型名称</text>
+  <rect x="375" y="501" width="445" height="190" rx="6" fill="#fff" stroke="#e5e7eb" filter="url(#shadow)"/>
+  <g font-family="Inter, Arial, sans-serif" font-size="18" fill="#111">
+    <text x="405" y="532">deepseek-v4-flash</text>
+    <text x="405" y="568">glm-4.6</text>
+    <text x="405" y="604">claude-3-sonnet-20240229</text>
+    <text x="405" y="640">claude-3-5-sonnet-20240620</text>
+    <text x="405" y="676">claude-haiku-4-5</text>
+  </g>
+  <rect x="536" y="709" width="128" height="34" rx="8" fill="#111"/>
+  <text x="561" y="732" font-family="Inter, Arial, sans-serif" font-size="16" fill="#fff">打开 CC Switch</text>
+  <text x="320" y="132" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#138a72">选择客户端和模型后，点击「打开 CC Switch」</text>
+</svg>

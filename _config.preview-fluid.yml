@@ -1,0 +1,28 @@
+theme: fluid
+public_dir: public-fluid
+
+theme_config:
+  favicon: ""
+  navbar:
+    blog_title: "StoneAI 文档"
+    ground_glass:
+      enable: true
+      px: 3
+      alpha: 0.85
+    menu:
+      - { key: "首页", link: "/", icon: "iconfont icon-home-fill" }
+      - { key: "快速开始", link: "/docs/quick-start.html", icon: "iconfont icon-archive-fill" }
+      - { key: "Claude Code", link: "/docs/claude-code.html", icon: "iconfont icon-page" }
+      - { key: "Codex CLI", link: "/docs/codex.html", icon: "iconfont icon-code" }
+      - { key: "常见问题", link: "/docs/faq.html", icon: "iconfont icon-user-fill" }
+  search:
+    enable: false
+  index:
+    slogan:
+      enable: true
+      text: "StoneAI AI 中转站使用指南"
+  post:
+    copyright:
+      enable: false
+  footer:
+    content: "StoneAI 文档"
