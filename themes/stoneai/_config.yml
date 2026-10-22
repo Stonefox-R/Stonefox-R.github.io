@@ -1,10 +1,39 @@
-menu:
-  快速开始: /docs/quick-start.html
-  Claude Code: /docs/claude-code.html
-  VS Code: /docs/vscode-claude-code.html
-  Codex CLI: /docs/codex.html
-  Cherry Studio: /docs/cherry-studio.html
-  CC Switch: /docs/cc-switch.html
-  OpenClaw: /docs/openclaw.html
-  API 测试: /docs/api-test.html
-  常见问题: /docs/faq.html
+site_url: https://www.stoneai.fun
+menu_groups:
+  - title: 开始使用
+    items:
+      - title: 文档首页
+        path: /
+        icon: home
+      - title: 快速开始
+        path: /docs/quick-start.html
+        icon: compass
+      - title: CC Switch
+        path: /docs/cc-switch.html
+        icon: switch
+        badge: 推荐
+  - title: 客户端接入
+    items:
+      - title: Claude Code
+        path: /docs/claude-code.html
+        icon: terminal
+      - title: Codex CLI
+        path: /docs/codex.html
+        icon: code
+      - title: VS Code
+        path: /docs/vscode-claude-code.html
+        icon: window
+      - title: Cherry Studio
+        path: /docs/cherry-studio.html
+        icon: chat
+      - title: OpenClaw
+        path: /docs/openclaw.html
+        icon: layers
+  - title: 调试与排错
+    items:
+      - title: API 测试
+        path: /docs/api-test.html
+        icon: activity
+      - title: 常见问题
+        path: /docs/faq.html
+        icon: help

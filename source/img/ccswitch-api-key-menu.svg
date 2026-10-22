@@ -1,89 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-label="StoneAI API 密钥页面右侧菜单中选择 CC 切换">
-  <defs>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#111827" flood-opacity=".16"/>
-    </filter>
-    <linearGradient id="logo" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="#7c3aed"/>
-      <stop offset=".55" stop-color="#06b6d4"/>
-      <stop offset="1" stop-color="#f97316"/>
-    </linearGradient>
-  </defs>
-  <rect width="1600" height="760" fill="#f6f7f9"/>
-  <rect x="0" y="0" width="198" height="760" fill="#f1f2f4"/>
-  <circle cx="65" cy="25" r="7" fill="url(#logo)"/>
-  <text x="86" y="31" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#151515">stoneai</text>
-  <text x="22" y="86" font-family="Inter, Arial, sans-serif" font-size="13" fill="#8b8f97">聊天</text>
-  <text x="22" y="124" font-family="Inter, Arial, sans-serif" font-size="18" fill="#222">游乐场</text>
-  <text x="22" y="158" font-family="Inter, Arial, sans-serif" font-size="18" fill="#222">聊天</text>
-  <text x="22" y="206" font-family="Inter, Arial, sans-serif" font-size="13" fill="#8b8f97">常规</text>
-  <text x="22" y="242" font-family="Inter, Arial, sans-serif" font-size="18" fill="#222">概览</text>
-  <text x="22" y="276" font-family="Inter, Arial, sans-serif" font-size="18" fill="#222">数据看板</text>
-  <rect x="14" y="290" width="170" height="32" rx="7" fill="#dedede"/>
-  <text x="22" y="313" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">API 密钥</text>
-  <text x="22" y="350" font-family="Inter, Arial, sans-serif" font-size="18" fill="#222">使用日志</text>
-  <text x="934" y="30" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">控制台</text>
-  <text x="1006" y="30" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">模型广场</text>
-  <text x="1086" y="30" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">排行榜</text>
-  <rect x="212" y="58" width="1360" height="644" rx="16" fill="#fff" filter="url(#shadow)"/>
-  <text x="230" y="100" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#111">API 密钥</text>
-  <rect x="1438" y="78" width="122" height="34" rx="8" fill="#050505"/>
-  <text x="1464" y="101" font-family="Inter, Arial, sans-serif" font-size="15" fill="#fff">+ 创建 API 密钥</text>
-  <rect x="230" y="126" width="250" height="34" rx="8" fill="#fff" stroke="#e5e7eb"/>
-  <text x="244" y="149" font-family="Inter, Arial, sans-serif" font-size="16" fill="#9ca3af">按名称或密钥筛选...</text>
-  <rect x="230" y="184" width="1320" height="344" rx="10" fill="#fff" stroke="#e5e7eb"/>
-  <rect x="230" y="184" width="1320" height="42" rx="10" fill="#fafafa"/>
-  <text x="270" y="211" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#111">名称</text>
-  <text x="355" y="211" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#111">状态</text>
-  <text x="448" y="211" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#111">API 密钥</text>
-  <text x="680" y="211" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#111">分组</text>
-  <text x="913" y="211" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#111">创建时间</text>
-  <text x="1180" y="211" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#111">最后使用时间</text>
-  <line x1="230" y1="226" x2="1550" y2="226" stroke="#ececec"/>
-  <g font-family="Inter, Arial, sans-serif" font-size="16">
-    <rect x="230" y="226" width="1320" height="51" fill="#fff"/>
-    <text x="270" y="258" font-weight="700" fill="#111">测试</text>
-    <circle cx="356" cy="252" r="3" fill="#10b981"/>
-    <text x="367" y="258" fill="#059669" font-weight="700">已启用</text>
-    <text x="448" y="258" fill="#737373">sk-z3pA**********PCr4</text>
-    <circle cx="681" cy="252" r="4" fill="#ef4444"/>
-    <text x="694" y="258" fill="#ef4444" font-weight="700">声声慢</text>
-    <text x="913" y="258" fill="#737373">2026-05-12 21:35:45</text>
-    <text x="1180" y="258" fill="#737373">2026-05-12 21:40:39</text>
-    <text x="1498" y="258" fill="#111">•••</text>
-    <line x1="230" y1="277" x2="1550" y2="277" stroke="#f0f0f0"/>
-    <rect x="230" y="277" width="1320" height="51" fill="#fff"/>
-    <text x="270" y="309" font-weight="700" fill="#111">生图测试</text>
-    <circle cx="356" cy="303" r="3" fill="#10b981"/>
-    <text x="367" y="309" fill="#059669" font-weight="700">已启用</text>
-    <text x="448" y="309" fill="#737373">sk-0kQP**********qp4X</text>
-    <circle cx="681" cy="303" r="4" fill="#0ea5e9"/>
-    <text x="694" y="309" fill="#0ea5e9" font-weight="700">codex</text>
-    <text x="913" y="309" fill="#737373">2026-05-12 15:25:15</text>
-    <text x="1180" y="309" fill="#737373">2026-05-13 19:25:31</text>
-    <text x="1498" y="309" fill="#111">•••</text>
-    <line x1="230" y1="328" x2="1550" y2="328" stroke="#f0f0f0"/>
-    <rect x="230" y="328" width="1320" height="51" fill="#fff"/>
-    <text x="270" y="360" font-weight="700" fill="#111">test</text>
-    <circle cx="356" cy="354" r="3" fill="#10b981"/>
-    <text x="367" y="360" fill="#059669" font-weight="700">已启用</text>
-    <text x="448" y="360" fill="#737373">sk-OX1c**********7gH2</text>
-    <circle cx="681" cy="354" r="4" fill="#ef4444"/>
-    <text x="694" y="360" fill="#ef4444" font-weight="700">声声慢</text>
-    <text x="913" y="360" fill="#737373">2026-05-11 14:19:48</text>
-    <text x="1180" y="360" fill="#737373">2026-05-11 17:28:13</text>
-    <text x="1498" y="360" fill="#111">•••</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-labelledby="title desc">
+  <title id="title">StoneAI API 密钥菜单操作示意</title>
+  <desc id="desc">先打开密钥右侧的三点菜单，再选择 CC Switch。图中为演示数据，不包含真实密钥。</desc>
+  <defs><filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#17201b" flood-opacity=".12"/></filter></defs>
+  <rect width="1000" height="540" rx="16" fill="#f8f9fa"/>
+  <g font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif">
+    <text x="40" y="54" font-size="27" font-weight="700" fill="#18181b">API 密钥</text>
+    <rect x="786" y="26" width="174" height="38" rx="19" fill="#efeadd"/>
+    <text x="873" y="51" text-anchor="middle" font-size="16" fill="#506057">操作示意 · 演示数据</text>
+    <rect x="40" y="84" width="920" height="420" rx="12" fill="#fff" stroke="#e4e4e7"/>
+    <rect x="64" y="110" width="292" height="42" rx="7" fill="#fff" stroke="#d4d4d8"/>
+    <text x="79" y="137" font-size="17" fill="#71717a">按名称或密钥筛选…</text>
+    <rect x="764" y="110" width="172" height="42" rx="7" fill="#18181b"/>
+    <text x="850" y="137" font-size="17" text-anchor="middle" fill="#fff">＋ 创建 API 密钥</text>
+    <rect x="64" y="176" width="872" height="118" rx="8" fill="#fff" stroke="#e4e4e7"/>
+    <path d="M64 219H936" stroke="#e4e4e7"/>
+    <g font-size="17" fill="#71717a"><text x="88" y="204">名称</text><text x="280" y="204">状态</text><text x="410" y="204">API 密钥</text><text x="657" y="204">分组</text></g>
+    <text x="88" y="262" font-size="18" font-weight="600" fill="#18181b">StoneAI Codex</text>
+    <circle cx="287" cy="255" r="4" fill="#16a34a"/><text x="299" y="262" font-size="17" fill="#15803d">已启用</text>
+    <text x="410" y="262" font-size="18" fill="#71717a">sk-••••••••••••</text>
+    <text x="657" y="262" font-size="17" fill="#71717a">示例分组</text>
+    <rect x="878" y="233" width="40" height="40" rx="7" fill="#fafafa" stroke="#c8664b" stroke-width="3"/>
+    <g fill="#18181b"><circle cx="890" cy="253" r="2"/><circle cx="898" cy="253" r="2"/><circle cx="906" cy="253" r="2"/></g>
+    <circle cx="947" cy="251" r="15" fill="#c8664b"/><text x="947" y="257" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+    <rect x="664" y="286" width="253" height="199" rx="10" fill="#fff" stroke="#d4d4d8" filter="url(#shadow)"/>
+    <g font-size="18" fill="#27272a"><text x="688" y="318">复制密钥</text><text x="688" y="352">复制连接信息</text><text x="688" y="395">编辑</text><text x="688" y="439" font-weight="600">CC Switch</text><text x="688" y="473">聊天</text></g>
+    <path d="M676 369H905" stroke="#e4e4e7"/>
+    <rect x="676" y="413" width="229" height="39" rx="6" fill="none" stroke="#c8664b" stroke-width="3"/>
+    <circle cx="642" cy="433" r="16" fill="#c8664b"/><text x="642" y="439" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+    <text x="89" y="359" font-size="21" font-weight="600" fill="#17201b">1  打开这条密钥的三点菜单</text>
+    <text x="89" y="401" font-size="21" font-weight="600" fill="#17201b">2  点击「CC Switch」</text>
+    <text x="89" y="450" font-size="16" fill="#71717a">已有可用密钥时，直接从这里导入。</text>
   </g>
-  <rect x="1345" y="245" width="205" height="200" rx="10" fill="#fff" stroke="#d1d5db" filter="url(#shadow)"/>
-  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#111">
-    <text x="1365" y="275">复制密钥</text>
-    <text x="1365" y="307">复制连接信息</text>
-    <line x1="1345" y1="326" x2="1550" y2="326" stroke="#e5e7eb"/>
-    <text x="1365" y="355">编辑</text>
-    <text x="1365" y="387" font-weight="700">CC 切换</text>
-    <text x="1365" y="419">聊天</text>
-    <line x1="1345" y1="436" x2="1550" y2="436" stroke="#e5e7eb"/>
-  </g>
-  <rect x="1358" y="372" width="176" height="29" rx="6" fill="none" stroke="#138a72" stroke-width="3"/>
-  <text x="1115" y="574" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#138a72">在 API 密钥右侧菜单中选择「CC 切换」</text>
 </svg>

@@ -1,48 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="StoneAI CC Switch 弹窗选择客户端和模型">
-  <defs>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#111827" flood-opacity=".2"/>
-    </filter>
-  </defs>
-  <rect width="1200" height="760" fill="#eeeeef"/>
-  <g opacity=".28" filter="url(#shadow)">
-    <rect x="50" y="72" width="1100" height="540" rx="14" fill="#fff"/>
-    <text x="85" y="118" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#111">API 密钥</text>
-    <line x1="80" y1="168" x2="1120" y2="168" stroke="#d4d4d8"/>
-    <line x1="80" y1="232" x2="1120" y2="232" stroke="#d4d4d8"/>
-    <line x1="80" y1="296" x2="1120" y2="296" stroke="#d4d4d8"/>
-    <line x1="80" y1="360" x2="1120" y2="360" stroke="#d4d4d8"/>
-    <text x="100" y="214" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">测试</text>
-    <text x="100" y="278" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">生图测试</text>
-    <text x="100" y="342" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">服务器</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670" role="img" aria-labelledby="title desc">
+  <title id="title">StoneAI 填入 CC Switch 窗口操作示意</title>
+  <desc id="desc">以 Codex 为例，依次选择应用、填写配置名称、选择主模型，再点击打开 CC Switch。模型 ID 是占位符。</desc>
+  <defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="20" flood-color="#17201b" flood-opacity=".12"/></filter></defs>
+  <rect width="1000" height="670" rx="16" fill="#f4f4f5"/>
+  <g font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,Arial,sans-serif">
+    <rect x="736" y="25" width="228" height="34" rx="17" fill="#efeadd"/><text x="850" y="48" text-anchor="middle" font-size="16" fill="#506057">操作示意 · 以 Codex 为例</text>
+    <rect x="66" y="61" width="530" height="537" rx="14" fill="#fff" stroke="#d4d4d8" filter="url(#shadow)"/>
+    <text x="98" y="108" font-size="27" font-weight="700" fill="#18181b">填入 CC Switch</text><text x="552" y="105" font-size="25" fill="#71717a">×</text>
+    <g font-size="18" font-weight="600" fill="#27272a"><text x="100" y="167">应用</text><text x="100" y="273">名称</text><text x="100" y="382">主模型 <tspan fill="#b91c1c">*</tspan></text></g>
+    <circle cx="112" cy="203" r="9" fill="#fff" stroke="#a1a1aa"/><text x="130" y="210" font-size="19" fill="#27272a">Claude</text>
+    <circle cx="257" cy="203" r="9" fill="#18181b"/><circle cx="257" cy="203" r="4" fill="#fff"/><text x="275" y="210" font-size="19" fill="#27272a">Codex</text>
+    <circle cx="399" cy="203" r="9" fill="#fff" stroke="#a1a1aa"/><text x="417" y="210" font-size="19" fill="#27272a">Gemini</text>
+    <rect x="236" y="181" width="116" height="44" rx="8" fill="none" stroke="#c8664b" stroke-width="3"/>
+    <rect x="100" y="290" width="462" height="49" rx="7" fill="#fff" stroke="#d4d4d8"/><text x="116" y="322" font-size="20" fill="#18181b">StoneAI Codex</text>
+    <rect x="100" y="399" width="462" height="49" rx="7" fill="#fff" stroke="#c8664b" stroke-width="3"/><text x="116" y="431" font-size="19" fill="#71717a">YOUR_MODEL_ID</text><path d="m535 420 6 6 6-6" fill="none" stroke="#71717a" stroke-width="2"/>
+    <text x="100" y="479" font-size="15" fill="#71717a">选择控制台中可用的完整模型名称</text>
+    <path d="M66 511H596" stroke="#e4e4e7"/>
+    <rect x="321" y="534" width="82" height="42" rx="7" fill="#fff" stroke="#d4d4d8"/><text x="362" y="561" font-size="18" text-anchor="middle" fill="#27272a">取消</text>
+    <rect x="415" y="534" width="151" height="42" rx="7" fill="#18181b"/><text x="490" y="561" font-size="18" text-anchor="middle" fill="#fff">打开 CC Switch</text>
+    <g fill="#c8664b"><circle cx="625" cy="203" r="16"/><circle cx="625" cy="315" r="16"/><circle cx="625" cy="425" r="16"/><circle cx="625" cy="555" r="16"/></g>
+    <g font-size="18" font-weight="700" fill="#fff" text-anchor="middle"><text x="625" y="209">1</text><text x="625" y="321">2</text><text x="625" y="431">3</text><text x="625" y="561">4</text></g>
+    <g font-size="20" font-weight="600" fill="#17201b"><text x="658" y="210">选择已安装的客户端</text><text x="658" y="322">给配置起一个名字</text><text x="658" y="432">选择可用的主模型</text><text x="658" y="562">打开本机 CC Switch</text></g>
+    <g font-size="16" fill="#71717a"><text x="658" y="244">切换应用后，要重新选择模型。</text><text x="658" y="465">图中模型 ID 仅为占位符。</text><text x="658" y="595">随后在客户端中确认导入。</text></g>
+    <text x="70" y="635" font-size="17" fill="#506057">选择 Claude 时，还会出现 Haiku / Sonnet / Opus 可选模型字段。</text>
   </g>
-  <rect x="350" y="210" width="500" height="330" rx="12" fill="#fff" stroke="#d1d5db" filter="url(#shadow)"/>
-  <text x="375" y="246" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#111">填入 CC Switch</text>
-  <text x="815" y="246" font-family="Inter, Arial, sans-serif" font-size="28" fill="#111">×</text>
-  <text x="375" y="286" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">应用</text>
-  <circle cx="385" cy="309" r="9" fill="#fff" stroke="#e5e7eb"/>
-  <text x="403" y="315" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111">Claude</text>
-  <circle cx="486" cy="309" r="10" fill="#111"/>
-  <circle cx="486" cy="309" r="4" fill="#fff"/>
-  <text x="505" y="315" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111">Codex</text>
-  <circle cx="585" cy="309" r="9" fill="#fff" stroke="#e5e7eb"/>
-  <text x="603" y="315" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111">Gemini</text>
-  <text x="375" y="355" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">名称</text>
-  <rect x="375" y="366" width="445" height="42" rx="8" fill="#fff" stroke="#e5e7eb"/>
-  <text x="392" y="393" font-family="Inter, Arial, sans-serif" font-size="17" fill="#111">My Codex</text>
-  <text x="375" y="448" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111">主模型</text>
-  <text x="436" y="448" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#ef4444">*</text>
-  <rect x="375" y="459" width="445" height="42" rx="8" fill="#fff" stroke="#9ca3af" stroke-width="3"/>
-  <text x="392" y="486" font-family="Inter, Arial, sans-serif" font-size="17" fill="#6b7280">选择或输入模型名称</text>
-  <rect x="375" y="501" width="445" height="190" rx="6" fill="#fff" stroke="#e5e7eb" filter="url(#shadow)"/>
-  <g font-family="Inter, Arial, sans-serif" font-size="18" fill="#111">
-    <text x="405" y="532">deepseek-v4-flash</text>
-    <text x="405" y="568">glm-4.6</text>
-    <text x="405" y="604">claude-3-sonnet-20240229</text>
-    <text x="405" y="640">claude-3-5-sonnet-20240620</text>
-    <text x="405" y="676">claude-haiku-4-5</text>
-  </g>
-  <rect x="536" y="709" width="128" height="34" rx="8" fill="#111"/>
-  <text x="561" y="732" font-family="Inter, Arial, sans-serif" font-size="16" fill="#fff">打开 CC Switch</text>
-  <text x="320" y="132" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#138a72">选择客户端和模型后，点击「打开 CC Switch」</text>
 </svg>

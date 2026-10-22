@@ -3,42 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= page.title ? page.title + ' - ' : '' %><%= config.title %></title>
+  <meta name="color-scheme" content="light dark">
+  <title><%= page.title ? page.title + ' · ' : '' %><%= config.title %></title>
   <meta name="description" content="<%= page.description || config.description %>">
+  <link rel="icon" type="image/png" href="<%- url_for('/img/stoneai-icon.png') %>">
+  <link rel="canonical" href="<%= page.permalink || config.url %>">
+  <script>try{const t=localStorage.getItem('stoneai-docs-theme');document.documentElement.dataset.theme=t==='dark'||t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
   <link rel="stylesheet" href="<%- url_for('/css/style.css') %>">
+  <script src="<%- url_for('/js/site.js') %>" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
   <header class="site-header">
-    <a class="brand" href="<%- url_for('/') %>" aria-label="StoneAI 文档首页">
-      <span class="brand-mark">AI</span>
-      <span>
-        <strong>StoneAI 文档</strong>
-        <small>AI 中转站使用指南</small>
-      </span>
-    </a>
-    <div class="top-actions">
-      <a class="top-link" href="<%- url_for('/docs/quick-start.html') %>">快速开始</a>
-      <a class="site-link" href="https://www.stoneai.fun">打开 StoneAI</a>
+    <div class="header-inner">
+      <a class="brand" href="<%- url_for('/') %>" aria-label="StoneAI 文档首页">
+        <img class="brand-logo" src="<%- url_for('/img/stoneai-logo.png') %>" width="1200" height="368" alt="StoneAI">
+        <span class="brand-divider">/</span><span class="brand-docs">文档</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="search-trigger" data-search-open hidden aria-label="搜索文档">
+          <%- partial('_partial/icon', { name: 'search' }) %><span>搜索文档…</span><kbd>⌘ K</kbd>
+        </button>
+        <a class="header-link" href="<%= theme.site_url %>/pricing">模型价格</a>
+        <button type="button" class="theme-toggle icon-button" hidden aria-label="切换为深色模式">
+          <span class="moon-icon"><%- partial('_partial/icon', { name: 'moon' }) %></span>
+          <span class="sun-icon"><%- partial('_partial/icon', { name: 'sun' }) %></span>
+        </button>
+        <a class="button button-small" href="<%= theme.site_url %>/dashboard">控制台 <%- partial('_partial/icon', { name: 'external' }) %></a>
+      </div>
     </div>
   </header>
-
   <div class="shell">
-    <aside class="sidebar">
-      <div class="sidebar-title">使用教程</div>
-      <nav class="nav-list">
-        <% const menu = theme.menu || {}; %>
-        <% Object.keys(menu).forEach(function(name) { %>
-          <a class="nav-link <%= url_for(menu[name]).replace(/^\//, '') === page.path ? 'active' : '' %>" href="<%- url_for(menu[name]) %>"><%= name %></a>
-        <% }) %>
-      </nav>
-      <div class="sidebar-note">
-        <strong>StoneAI 地址</strong>
-        <code>https://www.stoneai.fun</code>
-      </div>
+    <aside class="sidebar" aria-label="文档导航">
+      <details class="sidebar-disclosure" open>
+        <summary><span><%- partial('_partial/icon', { name: 'menu' }) %> 文档导航</span><span class="menu-indicator" aria-hidden="true">+</span></summary>
+        <div class="sidebar-inner">
+          <nav>
+            <% (theme.menu_groups || []).forEach(function(group) { %>
+              <div class="nav-group">
+                <p class="nav-group-title"><%= group.title %></p>
+                <% group.items.forEach(function(item) {
+                  const pagePath = page.path.replace(/^\//, '');
+                  const current = item.path === '/' ? pagePath === 'index.html' : item.path.slice(1) === pagePath;
+                %>
+                  <a class="nav-link<%= current ? ' active' : '' %>" href="<%- url_for(item.path) %>"<% if (current) { %> aria-current="page"<% } %>>
+                    <%- partial('_partial/icon', { name: item.icon }) %><span><%= item.title %></span>
+                    <% if (item.badge) { %><small class="nav-badge"><%= item.badge %></small><% } %>
+                  </a>
+                <% }) %>
+              </div>
+            <% }) %>
+          </nav>
+          <div class="sidebar-note">
+            <span class="note-star" aria-hidden="true">✦</span>
+            <p>把时间留给创造。</p>
+            <span>从 CC Switch 开始，轻松完成客户端配置。</span>
+            <a href="<%- url_for('/docs/cc-switch.html') %>">查看推荐教程 <%- partial('_partial/icon', { name: 'arrow' }) %></a>
+          </div>
+          <a class="back-to-site" href="<%= theme.site_url %>">返回 StoneAI 官网 <%- partial('_partial/icon', { name: 'external' }) %></a>
+        </div>
+      </details>
     </aside>
-    <main class="content">
-      <%- body %>
-    </main>
+    <main id="main-content" class="content" tabindex="-1"><%- body %></main>
   </div>
+  <footer class="site-footer"><div><a href="<%- url_for('/') %>" class="footer-brand">StoneAI <span>文档</span></a><p>一个 Key，连接你的 AI 工具。</p><a href="<%- url_for('/docs/faq.html') %>">遇到问题？查看排错指南 <span aria-hidden="true">↗</span></a></div></footer>
+  <dialog class="search-dialog" aria-labelledby="search-title" data-index-url="<%- url_for('/search.json') %>">
+    <form method="dialog" class="search-form">
+      <label id="search-title" for="docs-search">搜索文档</label>
+      <button class="icon-button" aria-label="关闭搜索"><%- partial('_partial/icon', { name: 'close' }) %></button>
+    </form>
+    <div class="search-input-wrap"><%- partial('_partial/icon', { name: 'search' }) %><input id="docs-search" type="search" placeholder="搜索工具、配置或错误信息…" autocomplete="off"></div>
+    <p class="search-status" role="status">输入关键词，查找接入教程和常见问题。</p>
+    <div class="search-results"></div>
+    <p class="search-hint"><kbd>Tab</kbd> 选择结果 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</p>
+  </dialog>
 </body>
 </html>

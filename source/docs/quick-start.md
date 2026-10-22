@@ -1,114 +1,68 @@
 ---
 title: 快速开始
+description: 从创建 API Key 到选择客户端，完成你的第一次 StoneAI 调用。
 layout: page
 permalink: /docs/quick-start.html
 ---
 
-# 快速开始
+第一次接入 StoneAI，推荐先用 **[CC Switch 一键配置](/docs/cc-switch.html)**：在网页中选择客户端和模型，再把配置导入本机，减少手动填写地址和密钥的步骤。
 
-这篇教程适合第一次使用 StoneAI 的用户。
+整个流程是：**登录 StoneAI → 创建 API Key → 配置客户端 → 发送第一条消息**。
 
-如果你是小白用户，推荐优先使用 **CC Switch 一键配置**。它可以把 StoneAI 的 API Key 自动写入 Claude Code、Codex、Gemini 等客户端配置里，不需要你手动找配置文件，也不容易填错 Base URL。
+> CC Switch 是配置管理工具。使用 Claude Code、Codex 或 Gemini 前，仍需安装对应客户端；如果你只想打开软件聊天，可以选择 [Cherry Studio](/docs/cherry-studio.html)。
 
-你只需要完成三件事：
+## 1. 登录并创建 API Key
 
-1. 登录 StoneAI。
-2. 创建 API Key。
-3. 使用 CC Switch 自动配置客户端。
+打开 [StoneAI 官网](https://www.stoneai.fun)，注册或登录后进入「API 密钥」页面。
 
-## 推荐方式：CC Switch 一键配置
+1. 点击「创建 API 密钥」。
+2. 填写便于辨认的名称，例如 `claude-code` 或 `codex-cli`。
+3. 核对分组、可用额度、到期时间，以及是否设置了模型限制，再保存。
+4. 在密钥所在行打开右侧操作菜单。手动配置时选择「复制密钥」；一键配置时选择「CC Switch」。
 
-CC Switch 是 StoneAI 推荐给新手的首选配置方式。
+API Key 是客户端调用 StoneAI 的凭据，与网站登录密码不同。**客户端的 API Key 输入框只填完整密钥，不加 `Bearer`。** 不要复制列表里隐藏后的星号，也不要把「复制连接信息」的整段内容当成 API Key。
 
-适合你，如果你：
+> 密钥可以用于消耗你的账户额度。不要把它发到群聊、截图或公开仓库；若已泄露，请停用旧密钥并创建新密钥。
 
-- 不熟悉终端和配置文件。
-- 不知道 Claude、Codex、Gemini 应该分别填什么地址。
-- 想快速把 API Key 填到本机客户端。
-- 以后可能会同时使用多个客户端。
+## 2. 首选 CC Switch 导入
 
-请优先阅读：
+安装 CC Switch 后，在「API 密钥」的操作菜单选择「CC Switch」，按顺序选择应用、名称和主模型，点击「打开 CC Switch」，在本机确认导入并启用。
 
-[CC Switch 一键配置教程](/docs/cc-switch.html)
+详细步骤见 **[CC Switch 一键配置教程](/docs/cc-switch.html)**。
 
-## 1. 打开 StoneAI
+模型名称以 StoneAI 控制台和当前密钥的使用权限为准。模型出现在选择列表中，不代表每种接口和客户端都支持它。
 
-在浏览器中打开：
+## 3. 手动配置时，先分清三个字段
 
-```text
-https://www.stoneai.fun
-```
+| 字段 | 作用 | 从哪里获取 |
+|---|---|---|
+| API Key | 用来识别你的调用凭据 | StoneAI「API 密钥」页面 |
+| Base URL / API 地址 | 客户端发送请求的入口 | 按下面的客户端地址表填写 |
+| Model / 模型 ID | 指定调用哪个模型 | 复制控制台中的完整模型名称 |
 
-进入网站后，登录你的账号。
-
-如果你还没有账号，请先注册账号，再继续后面的步骤。
-
-## 2. 创建 API Key
-
-登录后，进入控制台或令牌管理页面，找到类似下面的入口：
-
-- API Key
-- 令牌管理
-- Token
-- 密钥管理
-
-点击创建新的 API Key。
-
-建议名称这样填写：
-
-| 使用软件 | API Key 名称建议 |
+| 客户端 | 本站教程使用的 Base URL |
 |---|---|
-| Claude Code | `claude-code` |
-| VS Code Claude Code | `vscode-claude-code` |
-| Codex CLI | `codex-cli` |
-| Cherry Studio | `cherry-studio` |
-| OpenClaw | `openclaw` |
+| Claude Code、VS Code Claude Code | `https://www.stoneai.fun` |
+| Codex CLI | `https://www.stoneai.fun/v1` |
+| Cherry Studio（OpenAI 兼容类型） | `https://www.stoneai.fun/v1` |
+| Cherry Studio（Anthropic 类型） | `https://www.stoneai.fun` |
+| OpenClaw（本文的 OpenAI 兼容配置） | `https://www.stoneai.fun/v1` |
 
-创建成功后，复制 API Key。
+Base URL 不是完整接口路径。不要在客户端地址栏额外拼上 `/chat/completions`、`/responses` 或 `/messages`。客户端会按协议补全路径；若版本会自动添加 `/v1`，也要避免出现重复的 `/v1/v1`。
 
-> API Key 只显示一次时，请立刻保存到安全的位置。不要发给别人。
+## 4. 按使用场景继续
 
-## 3. 记住两个地址
-
-StoneAI 常用地址有两个。
-
-### Claude Code 使用这个地址
-
-```text
-https://www.stoneai.fun
-```
-
-这个地址通常用于 Claude Code、Claude 协议或 Anthropic 协议。
-
-### OpenAI 兼容软件使用这个地址
-
-```text
-https://www.stoneai.fun/v1
-```
-
-这个地址通常用于 Codex CLI、Cherry Studio、OpenAI 兼容客户端。
-
-## 4. 选择你的软件
-
-如果你想省事，优先选择 CC Switch。只有在 CC Switch 不适合你的场景时，再看手动配置教程。
-
-| 你想做什么 | 阅读教程 |
+| 你想做什么 | 下一步 |
 |---|---|
-| 一键配置 Claude Code / Codex / Gemini | [CC Switch 教程](/docs/cc-switch.html) |
-| 在终端里用 Claude Code | [Claude Code 教程](/docs/claude-code.html) |
-| 在 VS Code 里用 Claude Code | [VS Code Claude Code 教程](/docs/vscode-claude-code.html) |
-| 使用 Codex CLI | [Codex CLI 教程](/docs/codex.html) |
-| 使用 Cherry Studio | [Cherry Studio 教程](/docs/cherry-studio.html) |
-| 使用 OpenClaw | [OpenClaw 教程](/docs/openclaw.html) |
+| 管理 Claude Code / Codex / Gemini 的本机配置 | [CC Switch 一键配置](/docs/cc-switch.html) |
+| 在终端中用 Claude Code 处理项目 | [Claude Code 教程](/docs/claude-code.html) |
+| 在 VS Code 的聊天面板中使用 Claude Code | [VS Code Claude Code 教程](/docs/vscode-claude-code.html) |
+| 在终端中使用 Codex | [Codex CLI 教程](/docs/codex.html) |
+| 使用图形界面聊天 | [Cherry Studio 教程](/docs/cherry-studio.html) |
+| 为 OpenClaw 添加模型服务 | [OpenClaw 教程](/docs/openclaw.html) |
 
-## 5. 配置成功的标志
+## 5. 确认首次调用
 
-如果你发送一句：
+配置完成后，在客户端发送一句「你好，请简短回复」。收到正常文本回复，说明这次调用成功；你也可以在 StoneAI 控制台核对对应调用记录。
 
-```text
-你好，请简单介绍一下你自己。
-```
-
-软件能正常回复，就说明配置成功。
-
-如果报错，请先看 [常见问题](/docs/faq.html)。
+测试属于真实模型调用，按账户当前规则计费。如果报错，先按 [常见问题](/docs/faq.html) 检查密钥、地址和模型，再用 [API 测试教程](/docs/api-test.html) 定位具体接口。

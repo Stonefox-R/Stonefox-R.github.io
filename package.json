@@ -4,8 +4,11 @@
   "private": true,
   "scripts": {
     "clean": "hexo clean",
+    "prebuild": "hexo clean",
     "build": "hexo generate",
-    "build:github": "hexo generate --config _config.yml,_config.github-pages.yml --icarus-dont-check-config",
+    "test": "npm run build && node tests/site.test.cjs",
+    "prebuild:github": "hexo clean",
+    "build:github": "hexo generate --config _config.yml,_config.github-pages.yml",
     "server": "hexo server --host 0.0.0.0 --port 4000"
   },
   "hexo": {
@@ -26,5 +29,8 @@
     "hexo-theme-next": "^8.27.0",
     "hexo-theme-redefine": "^2.9.0",
     "hexo-theme-stellar": "^1.33.1"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
   }
 }

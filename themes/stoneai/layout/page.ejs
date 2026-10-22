@@ -1,9 +1,27 @@
-<article class="doc">
-  <header class="doc-head">
-    <p class="doc-kicker">StoneAI Docs</p>
-    <h1><%= page.title %></h1>
-  </header>
-  <div class="doc-body">
-    <%- page.content %>
-  </div>
-</article>
+<%
+  const entries = (theme.menu_groups || []).flatMap(group => group.items.map(item => ({ ...item, group: group.title })));
+  const position = entries.findIndex(item => item.path.slice(1) === page.path.replace(/^\//, ''));
+  const current = entries[position];
+  const previous = entries[position - 1];
+  const next = entries[position + 1];
+%>
+<div class="doc-layout">
+  <article class="doc">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="<%- url_for('/') %>">文档</a><span aria-hidden="true">/</span><span><%= current ? current.group : '使用指南' %></span></nav>
+    <header class="doc-head">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> STONEAI GUIDES</p>
+      <h1><%= page.title %></h1>
+      <% if (page.description) { %><p class="doc-description"><%= page.description %></p><% } %>
+    </header>
+    <details class="mobile-toc"><summary>本页目录</summary><%- toc(page.content, { list_number: false, max_depth: 2 }) %></details>
+    <div class="doc-body"><%- page.content %></div>
+    <nav class="page-navigation" aria-label="继续阅读">
+      <% if (previous) { %><a href="<%- url_for(previous.path) %>"><small>← 上一篇</small><strong><%= previous.title %></strong></a><% } %>
+      <% if (next) { %><a class="next-page" href="<%- url_for(next.path) %>"><small>下一篇 →</small><strong><%= next.title %></strong></a><% } %>
+    </nav>
+  </article>
+  <aside class="page-toc" aria-label="本页目录">
+    <p>本页目录</p><%- toc(page.content, { list_number: false, max_depth: 2 }) %>
+    <a class="toc-help" href="<%- url_for('/docs/faq.html') %>"><%- partial('_partial/icon', { name: 'help' }) %> 遇到问题？</a>
+  </aside>
+</div>

@@ -1,0 +1,55 @@
+<section class="docs-hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span aria-hidden="true">✦</span> STONEAI DOCUMENTATION</p>
+    <h1 id="hero-title">一个 Key，<br><em>从这里开始。</em></h1>
+    <p class="hero-description">推荐先用 <strong>CC Switch</strong> 配置 Claude Code 或 Codex。<br class="desktop-break">少一点手动设置，早一点开始创造。</p>
+    <div class="hero-actions">
+      <a class="button" href="<%- url_for('/docs/cc-switch.html') %>">使用 CC Switch 接入 <%- partial('_partial/icon', { name: 'arrow' }) %></a>
+      <a class="text-link" href="<%- url_for('/docs/quick-start.html') %>">第一次使用？快速开始 <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="hero-footnote"><span aria-hidden="true">✧</span> 配置完成后，在你选择的客户端中开始对话。</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-sun"></div>
+    <span class="art-star art-star-one">✦</span><span class="art-star art-star-two">✧</span>
+    <img class="art-horizon" src="<%- url_for('/img/home/hero-horizon.webp') %>" width="2172" height="724" alt="" fetchpriority="high">
+    <img class="art-midground" src="<%- url_for('/img/home/hero-midground.webp') %>" width="2172" height="724" alt="">
+    <img class="art-foreground" src="<%- url_for('/img/home/hero-foreground.webp') %>" width="2172" height="724" alt="">
+    <span class="art-caption">YOUR NEXT IDEA STARTS HERE</span>
+  </div>
+</section>
+
+<section class="getting-started" aria-label="推荐接入步骤">
+  <% [
+    { number: '01', title: '创建你的 API Key', text: '登录 StoneAI，选择分组并创建密钥。', path: '/docs/quick-start.html' },
+    { number: '02', title: '导入 CC Switch', text: '选择客户端与模型，确认并启用配置。', path: '/docs/cc-switch.html' },
+    { number: '03', title: '开始第一次对话', text: '打开对应客户端，发送一条测试消息。', path: '/docs/cc-switch.html' }
+  ].forEach(function(step) { %>
+    <a class="start-step" href="<%- url_for(step.path) %>"><span class="step-number"><%= step.number %></span><div><h2><%= step.title %></h2><p><%= step.text %></p></div><%- partial('_partial/icon', { name: 'arrow' }) %></a>
+  <% }) %>
+</section>
+
+<section class="tool-section" aria-labelledby="tools-title">
+  <div class="section-heading"><div><p class="eyebrow">FIND YOUR WORKFLOW</p><h2 id="tools-title">接入你喜欢的工具。</h2></div><p>从一键配置，到手动接入。</p></div>
+  <div class="tool-grid">
+    <% [
+      { title: 'CC Switch', icon: 'switch', tag: '新手首选', text: '统一管理 Claude Code、Codex 等工具的服务商配置。', path: 'cc-switch', tone: 'sage' },
+      { title: 'Claude Code', icon: 'terminal', tag: '终端编程', text: '在终端里使用 Claude，完成代码编写与项目协作。', path: 'claude-code', tone: 'coral' },
+      { title: 'Codex CLI', icon: 'code', tag: '终端编程', text: '配置自定义 API 服务商，在项目目录中启动 Codex。', path: 'codex', tone: 'gold' },
+      { title: 'VS Code', icon: 'window', tag: '编辑器', text: '在编辑器中配置并使用 Claude Code 扩展。', path: 'vscode-claude-code', tone: 'blue' },
+      { title: 'Cherry Studio', icon: 'chat', tag: '桌面对话', text: '添加服务商和模型，用图形界面开始日常对话。', path: 'cherry-studio', tone: 'lilac' },
+      { title: 'OpenClaw', icon: 'layers', tag: '智能助手', text: '连接模型服务商，为你的助手配置默认模型。', path: 'openclaw', tone: 'sage' }
+    ].forEach(function(tool) { %>
+      <a class="tool-card" href="<%- url_for('/docs/' + tool.path + '.html') %>">
+        <div class="tool-card-top"><span class="tool-icon tone-<%= tool.tone %>"><%- partial('_partial/icon', { name: tool.icon }) %></span><span class="tool-tag"><%= tool.tag %></span></div>
+        <h3><%= tool.title %></h3><p><%= tool.text %></p><span class="tool-card-link">查看接入教程 <%- partial('_partial/icon', { name: 'arrow' }) %></span>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="help-band" aria-labelledby="help-title">
+  <span class="help-band-icon" aria-hidden="true">✦</span>
+  <div><p class="eyebrow">A LITTLE HELP ALONG THE WAY</p><h2 id="help-title">配置遇到阻碍？从这里排查。</h2><p>确认地址、密钥和模型名称，再用一次请求定位问题。</p></div>
+  <div class="help-actions"><a class="button button-paper" href="<%- url_for('/docs/api-test.html') %>">测试 API <%- partial('_partial/icon', { name: 'arrow' }) %></a><a href="<%- url_for('/docs/faq.html') %>">查看常见问题 <span aria-hidden="true">↗</span></a></div>
+</section>

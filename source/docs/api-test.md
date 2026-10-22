@@ -1,147 +1,125 @@
 ---
 title: API 测试教程
+description: 用最小请求分别验证 Chat Completions、Responses 和 Claude Messages 接口。
 layout: page
 permalink: /docs/api-test.html
 ---
 
-# API 测试教程
+客户端报错时，用同一个 API Key、模型和接口发送一条最小请求，可以缩小排查范围。**一次成功只证明该请求可用**，不能说明所有模型、流式传输、图片或工具调用都正常。
 
-这篇教程用于确认你的 StoneAI API Key 是否可用。
+> 以下测试会产生真实模型调用，按账户当前规则计费。先选与你的客户端匹配的一种接口，无需把所有示例都执行一遍。
 
-如果客户端报错，建议先用这里的方法测试。只要 API 测试能成功，说明 API Key 和 StoneAI 服务本身是可用的，问题通常在客户端配置上。
+## 1. 选对接口
 
-## 1. 准备 API Key
+| 使用场景 | 测试接口 | 完整请求地址 |
+|---|---|---|
+| Cherry Studio / OpenClaw 的 OpenAI 兼容聊天配置 | Chat Completions | `https://www.stoneai.fun/v1/chat/completions` |
+| Codex CLI | Responses | `https://www.stoneai.fun/v1/responses` |
+| Claude Code / VS Code Claude Code / Anthropic 类型客户端 | Claude Messages | `https://www.stoneai.fun/v1/messages` |
 
-打开：
+模型名称以 StoneAI 控制台和当前密钥权限为准。将示例中的 `YOUR_MODEL_ID` 替换为支持所测接口的完整模型 ID。
 
-```text
-https://www.stoneai.fun
-```
+## 2. 准备密钥
 
-登录后创建或复制你的 API Key。
+在 StoneAI「API 密钥」页面选择「复制密钥」。客户端的密钥输入框只填 Key；下面的 HTTP 请求头才使用 `Authorization: Bearer …` 格式。
 
-下面示例中的：
-
-```text
-YOUR_API_KEY
-```
-
-都需要替换成你的真实 API Key。
-
-## 2. OpenAI 兼容接口测试
-
-如果你使用的是 Cherry Studio、Codex CLI 或其他 OpenAI 兼容客户端，测试这个接口。
+以下 curl 示例适用于 **Bash**，包括 Linux、macOS 中的 Bash、Windows 的 Git Bash 或 WSL。在同一个终端先执行，随后粘贴密钥并回车；输入不会回显：
 
 ```bash
-curl -X POST "https://www.stoneai.fun/v1/chat/completions" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+read -r -s -p "StoneAI API Key: " STONEAI_API_KEY
+printf '\n'
+```
+
+Windows PowerShell 用户也可以直接使用后面的 PowerShell 示例，不要把 Bash 的多行续行符照搬到 PowerShell。
+
+## 3. 发送一个最小请求
+
+### OpenAI Chat Completions
+
+```bash
+curl -i --max-time 60 "https://www.stoneai.fun/v1/chat/completions" \
+  -H "Authorization: Bearer $STONEAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5.2",
-    "messages": [
-      {
-        "role": "user",
-        "content": "你好，请用一句话介绍你自己。"
-      }
-    ]
+    "model": "YOUR_MODEL_ID",
+    "messages": [{"role": "user", "content": "你好，请简短回复。"}],
+    "stream": false
   }'
 ```
 
-如果你的账号使用的是其他模型，请把：
-
-```json
-"model": "gpt-5.2"
-```
-
-改成 StoneAI 控制台展示的模型名称。
-
-## 3. Responses 接口测试
-
-如果你使用 Codex CLI，可以测试 Responses 接口。
+### Responses（Codex）
 
 ```bash
-curl -X POST "https://www.stoneai.fun/v1/responses" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+curl -i --max-time 60 "https://www.stoneai.fun/v1/responses" \
+  -H "Authorization: Bearer $STONEAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-5.3-codex",
-    "input": "请用一句话说明当前模型是否可用。"
+    "model": "YOUR_MODEL_ID",
+    "input": "你好，请简短回复。",
+    "stream": false
   }'
 ```
 
-## 4. Claude 协议接口测试
-
-如果你使用 Claude Code，可以测试 Claude Messages 接口。
+### Claude Messages
 
 ```bash
-curl -X POST "https://www.stoneai.fun/v1/messages" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+curl -i --max-time 60 "https://www.stoneai.fun/v1/messages" \
+  -H "Authorization: Bearer $STONEAI_API_KEY" \
   -H "Content-Type: application/json" \
   -H "anthropic-version: 2023-06-01" \
   -d '{
-    "model": "claude-sonnet-4-5",
-    "max_tokens": 256,
-    "messages": [
-      {
-        "role": "user",
-        "content": "你好，请用一句话介绍你自己。"
-      }
-    ]
+    "model": "YOUR_MODEL_ID",
+    "max_tokens": 128,
+    "messages": [{"role": "user", "content": "你好，请简短回复。"}]
   }'
 ```
 
-如果你的账号使用的是其他 Claude 模型，请把 `claude-sonnet-4-5` 改成 StoneAI 控制台展示的模型名称。
+### Windows PowerShell：Responses 示例
 
-## 5. 怎么判断成功
+下面的示例用于验证 Codex 所需的 Responses 接口：
 
-如果返回内容中能看到模型回复，例如：
+```powershell
+$stoneaiSecureKey = Read-Host "StoneAI API Key" -AsSecureString
+$stoneaiKey = [System.Net.NetworkCredential]::new("", $stoneaiSecureKey).Password
+$stoneaiModel = Read-Host "StoneAI 模型 ID"
+$stoneaiHeaders = @{ Authorization = "Bearer $stoneaiKey" }
+$stoneaiBody = @{
+    model = $stoneaiModel
+    input = "Hello, reply briefly."
+    stream = $false
+} | ConvertTo-Json
 
-```json
-{
-  "choices": [
-    {
-      "message": {
-        "content": "你好，我是一个 AI 助手。"
-      }
-    }
-  ]
-}
+Invoke-RestMethod -Method Post `
+    -Uri "https://www.stoneai.fun/v1/responses" `
+    -Headers $stoneaiHeaders `
+    -ContentType "application/json" `
+    -Body $stoneaiBody
 ```
 
-就说明 API Key 可以正常使用。
+## 4. 判断结果
 
-返回格式可能和示例略有不同，只要能看到正常文本回复即可。
+curl 的 `-i` 会显示响应头。查看实际 API 响应的 HTTP 状态，再看正文是否有模型输出；某些代理可能先打印连接建立信息，那不是 API 的最终结果。
 
-## 6. 怎么判断失败
+| 接口 | 通常在哪里找到文本 |
+|---|---|
+| Chat Completions | `choices[].message.content` |
+| Responses | `output` 中 message 项的 `content`，查找 `type: "output_text"` 的文本 |
+| Claude Messages | `content` 中 `type: "text"` 的文本 |
 
-### 401 Unauthorized
+如果只有错误对象、空输出或未完成状态，先记录完整错误原因。不要只凭 HTTP 200 或成功获取模型列表，就认定对话功能可用。
 
-说明 API Key 有问题。
+## 5. 按错误继续排查
 
-请检查：
+| 结果 | 下一步 |
+|---|---|
+| 401 | 检查完整密钥、密钥状态和请求头格式 |
+| 403 | 阅读正文，区分分组/模型权限与网关拦截 |
+| 404 | 检查域名和完整路径，确认接口类型受支持 |
+| 模型不存在 / no available channel | 核对模型 ID、密钥分组、模型限制及当前渠道状态 |
+| 429 / 额度不足 | 按返回信息检查余额、密钥额度或限流，不要连续重复请求 |
+| 502 / 503 / 流中断 | 记录时间、模型、接口和请求 ID；稍后重试，并与客户端错误对照 |
+| DNS、TLS 或超时错误 | 检查本机网络与代理；浏览器能打开首页不代表 API 请求链路正常 |
 
-- API Key 是否复制完整。
-- 是否忘记加 `Bearer`。
-- API Key 前后是否有空格。
+最小请求成功、客户端仍失败时，比较两者的**模型、实际地址、认证来源和请求协议**，再检查流式传输或工具调用等差异。更多处理步骤见 [常见问题](/docs/faq.html)。
 
-### 404 Not Found
-
-说明接口地址可能填错。
-
-OpenAI 兼容接口应使用：
-
-```text
-https://www.stoneai.fun/v1
-```
-
-Claude Code 配置中的 Base URL 应使用：
-
-```text
-https://www.stoneai.fun
-```
-
-### 模型不存在
-
-请检查模型名称是否正确。
-
-模型名称要以 StoneAI 控制台展示为准。
+测试完成后可在 Bash 中运行 `unset STONEAI_API_KEY`；PowerShell 中运行 `Remove-Variable stoneaiKey, stoneaiSecureKey`。分享错误信息时保留请求 ID，去掉密钥与包含认证信息的请求头。

@@ -1,229 +1,110 @@
 ---
 title: Claude Code 教程
+description: 安装 Claude Code，配置 StoneAI 地址与密钥，并验证终端中的首次调用。
 layout: page
 permalink: /docs/claude-code.html
 ---
 
-# Claude Code 教程
+Claude Code 是在终端中使用的编程助手，可以帮助你阅读项目、修改代码和解释报错。已有客户端、希望自动配置时，优先使用 **[CC Switch 一键配置](/docs/cc-switch.html)**。
 
-Claude Code 是一个在命令行中使用的 AI 编程工具。配置 StoneAI 后，你可以在本地项目中直接和 Claude Code 对话，让它帮你读代码、改代码、解释报错。
+下面介绍手动配置。开始前，请在 [StoneAI](https://www.stoneai.fun) 创建 API Key，并确认目标模型支持 Claude Messages 接口。
 
-## 准备工作
+## 1. 安装并检查客户端
 
-开始前，请确认你已经准备好：
+推荐按 [Claude Code 官方安装说明](https://code.claude.com/docs/en/setup) 安装。原生安装方式不要求先安装 Node.js。
 
-| 项目 | 说明 |
-|---|---|
-| StoneAI 账号 | 打开 `https://www.stoneai.fun` 注册或登录 |
-| API Key | 在 StoneAI 控制台创建 |
-| 电脑终端 | Windows 用 PowerShell，macOS / Linux 用 Terminal |
-| Node.js | Claude Code 需要 Node.js 环境 |
-
-## 1. 安装 Node.js
-
-先检查电脑是否已经安装 Node.js：
+### macOS / Linux / WSL
 
 ```bash
-node --version
-npm --version
+curl -fsSL https://claude.ai/install.sh | bash
 ```
-
-如果能看到版本号，说明已经安装，可以继续下一步。
-
-如果提示命令不存在，请先安装 Node.js。
 
 ### Windows
 
-打开 PowerShell，执行：
+在 PowerShell 中通过 WinGet 安装：
 
 ```powershell
-winget install OpenJS.NodeJS.LTS
+winget install Anthropic.ClaudeCode
 ```
 
-安装完成后，重新打开 PowerShell。
+Windows 的 shell 与系统要求、其他安装方式见官方说明。若已使用 npm 安装，也可以保留现有安装；不要为了接入 StoneAI 重复安装多份客户端。
 
-### macOS
-
-如果你已经安装 Homebrew，执行：
-
-```bash
-brew install node
-```
-
-### Ubuntu / Debian
-
-执行：
-
-```bash
-sudo apt update
-sudo apt install -y nodejs npm
-```
-
-## 2. 安装 Claude Code
-
-执行：
-
-```bash
-npm install -g @anthropic-ai/claude-code
-```
-
-安装完成后检查版本：
+安装完成后重新打开终端，检查：
 
 ```bash
 claude --version
 ```
 
-能看到版本号，说明安装成功。
+若提示命令不存在，先解决安装或 PATH 问题；这一步还没有连接 StoneAI。
 
-## 3. 创建 Claude Code 专用 API Key
+## 2. 打开用户配置文件
 
-打开 StoneAI：
-
-```text
-https://www.stoneai.fun
-```
-
-登录后进入控制台，创建一个新的 API Key。
-
-建议名称：
-
-```text
-claude-code
-```
-
-复制创建好的 API Key，后面会用到。
-
-## 4. 配置 Claude Code
-
-Claude Code 需要配置两个信息：
-
-| 配置项 | 填写内容 |
+| 系统 | 文件位置 |
 |---|---|
-| `ANTHROPIC_AUTH_TOKEN` | 你的 StoneAI API Key |
-| `ANTHROPIC_BASE_URL` | `https://www.stoneai.fun` |
+| macOS / Linux / WSL | `~/.claude/settings.json` |
+| Windows | `%USERPROFILE%\.claude\settings.json` |
 
-### macOS / Linux
-
-创建配置目录：
+macOS / Linux / WSL：
 
 ```bash
 mkdir -p ~/.claude
-```
-
-打开或创建配置文件：
-
-```bash
 nano ~/.claude/settings.json
 ```
 
-写入下面内容：
+Windows PowerShell：
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude" | Out-Null
+notepad "$env:USERPROFILE\.claude\settings.json"
+```
+
+> 如果文件已有内容，先备份，再把下方字段合并到已有的 `env` 对象中，保留其他设置。不要把整个文件覆盖为空白示例。
+
+## 3. 填写 StoneAI 地址和密钥
 
 ```json
 {
   "env": {
-    "ANTHROPIC_AUTH_TOKEN": "这里填你的 StoneAI API Key",
+    "ANTHROPIC_AUTH_TOKEN": "YOUR_API_KEY",
     "ANTHROPIC_BASE_URL": "https://www.stoneai.fun"
   }
 }
 ```
 
-保存后退出。
+把 `YOUR_API_KEY` 替换成从 StoneAI「API 密钥」页面复制的完整密钥，保留两侧引号。密钥值不加 `Bearer`，地址不加 `/v1`。
 
-### Windows
+这里配置在当前用户目录下，可供多个项目使用。不要把含密钥的配置复制到准备提交的项目文件中。
 
-打开 PowerShell，执行：
+## 4. 指定模型并启动
 
-```powershell
-mkdir $env:USERPROFILE\.claude
-notepad $env:USERPROFILE\.claude\settings.json
-```
-
-在记事本里写入：
-
-```json
-{
-  "env": {
-    "ANTHROPIC_AUTH_TOKEN": "这里填你的 StoneAI API Key",
-    "ANTHROPIC_BASE_URL": "https://www.stoneai.fun"
-  }
-}
-```
-
-保存文件。
-
-## 5. 跳过首次登录引导
-
-如果 Claude Code 启动后一直要求登录，可以添加下面的配置。
-
-### macOS / Linux
+进入自己的项目目录，将下面的 `YOUR_MODEL_ID` 替换为 StoneAI 中可用的完整模型 ID：
 
 ```bash
-nano ~/.claude.json
+cd /path/to/your-project
+claude --model "YOUR_MODEL_ID"
 ```
 
-写入：
+Windows 请把目录换为实际路径，例如 `cd "C:\Projects\my-app"`。首次运行时，按提示完成界面设置和项目确认。
 
-```json
-{
-  "hasCompletedOnboarding": true
-}
-```
-
-### Windows
-
-```powershell
-notepad $env:USERPROFILE\.claude.json
-```
-
-写入：
-
-```json
-{
-  "hasCompletedOnboarding": true
-}
-```
-
-## 6. 启动 Claude Code
-
-进入你的项目目录：
-
-```bash
-cd your-project-folder
-claude
-```
-
-输入测试消息：
+先发送一句简单消息：
 
 ```text
-你好，请简单介绍一下当前项目。
+你好，请简短回复。
 ```
 
-如果 Claude Code 能正常回复，说明 StoneAI 配置成功。
+收到回复后，可执行 `/status` 核对当前模型、API 地址和凭据来源，并在 StoneAI 控制台核对调用记录。随后再开始阅读或修改项目。
 
-## 常见错误
+## 5. 按现象排查
 
-### 401 Unauthorized
+| 现象 | 处理方法 |
+|---|---|
+| 401 / 无效密钥 | 检查 `ANTHROPIC_AUTH_TOKEN`，确认密钥完整、已启用且未过期 |
+| 仍要求登录 | 检查配置是否在当前运行用户的目录下、JSON 是否有效；用户配置应在启动前保存，之后退出客户端重开 |
+| 提示多个认证来源冲突 | 用 `/status` 核对来源；检查已有环境变量或其他配置是否仍指定另一套凭据，再按提示处理冲突 |
+| 404 / 连接失败 | 确认 Base URL 是 `https://www.stoneai.fun`，再查看报错中的实际地址和网络错误 |
+| 无权使用模型 / 没有可用渠道 | 核对模型 ID、密钥分组、模型限制，以及该模型的 Messages 接口支持情况 |
+| 切换模型后出现 thinking 签名错误 | 先新建会话验证；保留旧会话，避免直接修改或删除历史文件 |
 
-通常是 API Key 填错了。
+不要通过覆盖 `~/.claude.json` 来跳过登录：引导状态不能修复密钥或地址配置。不同版本的引导行为可能变化，具体配置项可参阅 [官方网关接入说明](https://code.claude.com/docs/en/llm-gateway-connect)。
 
-请检查：
-
-- API Key 有没有复制完整。
-- API Key 前后有没有多余空格。
-- `ANTHROPIC_AUTH_TOKEN` 是否填写正确。
-
-### 连接失败
-
-请检查：
-
-- `ANTHROPIC_BASE_URL` 是否是 `https://www.stoneai.fun`。
-- 本机网络是否可以打开 StoneAI 官网。
-- 终端是否需要重新打开。
-
-### 仍然要求登录
-
-请检查：
-
-- `~/.claude/settings.json` 是否存在。
-- `~/.claude.json` 是否包含 `hasCompletedOnboarding`。
-- Windows 路径是否是 `%USERPROFILE%\.claude\settings.json`。
+终端已可用后，可继续配置 [VS Code 扩展](/docs/vscode-claude-code.html)。仍无法定位时，按 [API 测试教程](/docs/api-test.html) 测试 Messages 接口。
